@@ -16,9 +16,10 @@
     // Image sizes and loading hints, to put back after docsify renders.
     var images = Array.from(app.querySelectorAll('img[data-origin]'));
 
-    // A chapter page opens its own docsify route. '#some-heading' keeps working.
-    if (page && location.hash.indexOf('#/') !== 0) {
-        var id = location.hash.slice(1);
+    // A chapter page opens its own docsify route. '#some-heading' keeps working,
+    // and so do old home page links without a slash, such as '#getting_started'.
+    var id = location.hash.slice(1);
+    if (id.charAt(0) !== '/' && (page || (id && document.getElementById(id)))) {
         history.replaceState(null, '', '#' + ownRoute + (id ? '?id=' + id : ''));
     }
 

@@ -97,7 +97,14 @@
     </script>
     <!-- END -->
     <link rel="stylesheet" href="//unpkg.com/docsify@5.1.0/lib/themes/vue.css">
-    <noscript><style>body { overflow-y: auto !important; }</style></noscript>
+    <noscript>
+        <style>
+            body { overflow-y: auto !important; }
+            @media (max-width: 768px) {
+                .sidebar { position: static !important; width: auto !important; }
+            }
+        </style>
+    </noscript>
 </head>
 
 <body>
