@@ -1,0 +1,35 @@
+# Gtk Theming Guide
+
+> A beginner guide to making your own GTK 3 theme and icon theme on Linux, with GTK CSS selectors, theme file locations, GTK Inspector and theme testing.
+
+The guide covers GTK 3 and is written in English by Suraj Mandal and contributors. It is licensed under GPL-3.0. Each page below is the markdown source; the web page has the same name with .html.
+
+## Guide
+
+- [Gtk Theming Guide: how to create your own GTK theme](https://gtkthemingguide.surajmandal.in/index.md): A beginner guide to making your own GTK 3 theme and icon theme on Linux, with GTK CSS selectors, theme file locations, GTK Inspector and theme testing.
+- [Getting Started with GTK theming: tools, basics and theme location](https://gtkthemingguide.surajmandal.in/getting_started.md): Enable GTK Inspector, learn what a GTK theme is and how it uses CSS, and find the folders where GTK 3 looks for gtk.css and installed themes.
+- [Creating GTK 3 themes: gtk.css, selectors, colors and testing](https://gtkthemingguide.surajmandal.in/creating_gtk_themes.md): Study the Ambiance GTK 3 theme, then use @import, GTK CSS selectors, pseudo-classes and @define-color in gtk.css, and test the theme with previewer tools.
+- [GTK theme FAQ: CSS selectors, class names and notebook tab borders](https://gtkthemingguide.surajmandal.in/faq_gtk_themes.md): How to find the CSS selector and class names of a GTK widget with GTK Inspector, and how to add borders to GTK 3 notebook tabs.
+- [Creating an icon theme for Linux: folders, index.theme and cursors](https://gtkthemingguide.surajmandal.in/creating_icon_theme.md): Where Linux icon themes are stored, how their folders and index.theme file are structured, which permissions to set, and how cursor themes work.
+
+## Main commands
+
+- `gsettings set org.gtk.Settings.Debug enable-inspector-keybinding true`: turn on the GTK Inspector shortcut (Control-Shift-I or Control-Shift-D)
+- `GTK_DEBUG=interactive your-app`: start one app with GTK Inspector open
+- `sudo apt-get install libgtk-3-dev`: fix the error `No such schema 'org.gtk.Settings.Debug'`
+- `chown -R root:root ./THEME_NAME`: set the owner of an icon theme in /usr/share/icons
+- `find ./THEME_NAME -type d -exec chmod 755 {} \;`: set the folder permissions of an icon theme
+- `find ./THEME_NAME -type f -exec chmod 644 {} \;`: set the file permissions of an icon theme
+
+## Where a GTK 3 theme goes
+
+- `~/.themes/NAME/gtk-3.0/gtk.css`: a theme for one user
+- `/usr/share/themes/NAME/gtk-3.0/gtk.css`: a theme for all users
+- `~/.config/gtk-3.0/gtk.css`: CSS that one user adds on top of the theme
+
+## Optional
+
+- [Full guide in one file](https://gtkthemingguide.surajmandal.in/llms-full.txt)
+- [Further reading: icon theme and icon naming specifications](https://gtkthemingguide.surajmandal.in/further_reading.md): Links to the freedesktop.org icon theme and icon naming specifications, the Tango icon library and guidelines, and a GUI reading guide.
+- [Credits: who made the Gtk Theming Guide](https://gtkthemingguide.surajmandal.in/CREDITS.md): Suraj Mandal created the docs, content and site of the Gtk Theming Guide. The site is built with Docsify.
+- [Source on GitHub](https://github.com/surajmandalcell/gtk-theming-guide)
