@@ -1,0 +1,569 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- static:head -->
+    <title>Creating GTK 3 themes: gtk.css, selectors, colors and testing</title>
+    <meta name="description" content="Study the Ambiance GTK 3 theme, then use @import, GTK CSS selectors, pseudo-classes and @define-color in gtk.css, and test the theme with previewer tools.">
+    <link rel="canonical" href="https://gtkthemingguide.surajmandal.in/creating_gtk_themes.html">
+    <link rel="alternate" type="text/markdown" href="https://gtkthemingguide.surajmandal.in/creating_gtk_themes.md">
+    <meta property="og:site_name" content="Gtk Theming Guide">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="Creating GTK 3 themes: gtk.css, selectors, colors and testing">
+    <meta property="og:description" content="Study the Ambiance GTK 3 theme, then use @import, GTK CSS selectors, pseudo-classes and @define-color in gtk.css, and test the theme with previewer tools.">
+    <meta property="og:url" content="https://gtkthemingguide.surajmandal.in/creating_gtk_themes.html">
+    <meta property="og:image" content="https://gtkthemingguide.surajmandal.in/_media/home_img_header.png">
+    <meta property="og:image:width" content="1024">
+    <meta property="og:image:height" content="512">
+    <meta property="og:image:alt" content="Two Linux penguin logos, one on a light background and one on a dark background">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Creating GTK 3 themes: gtk.css, selectors, colors and testing">
+    <meta name="twitter:description" content="Study the Ambiance GTK 3 theme, then use @import, GTK CSS selectors, pseudo-classes and @define-color in gtk.css, and test the theme with previewer tools.">
+    <meta name="twitter:image" content="https://gtkthemingguide.surajmandal.in/_media/home_img_header.png">
+    <meta name="twitter:image:alt" content="Two Linux penguin logos, one on a light background and one on a dark background">
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebSite",
+      "@id": "https://gtkthemingguide.surajmandal.in/#website",
+      "name": "Gtk Theming Guide",
+      "url": "https://gtkthemingguide.surajmandal.in/",
+      "description": "A beginner guide to making your own GTK 3 theme and icon theme on Linux, with GTK CSS selectors, theme file locations, GTK Inspector and theme testing.",
+      "inLanguage": "en",
+      "publisher": {
+        "@type": "Person",
+        "name": "Suraj Mandal",
+        "url": "https://github.com/surajmandalcell"
+      }
+    },
+    {
+      "@type": "TechArticle",
+      "@id": "https://gtkthemingguide.surajmandal.in/creating_gtk_themes.html#page",
+      "url": "https://gtkthemingguide.surajmandal.in/creating_gtk_themes.html",
+      "headline": "Creating GTK 3 themes: gtk.css, selectors, colors and testing",
+      "mainEntityOfPage": "https://gtkthemingguide.surajmandal.in/creating_gtk_themes.html",
+      "name": "Creating GTK 3 themes: gtk.css, selectors, colors and testing",
+      "description": "Study the Ambiance GTK 3 theme, then use @import, GTK CSS selectors, pseudo-classes and @define-color in gtk.css, and test the theme with previewer tools.",
+      "inLanguage": "en",
+      "image": "https://gtkthemingguide.surajmandal.in/_media/home_img_header.png",
+      "author": {
+        "@type": "Person",
+        "name": "Suraj Mandal",
+        "url": "https://github.com/surajmandalcell"
+      },
+      "license": "https://www.gnu.org/licenses/gpl-3.0.html",
+      "isPartOf": {
+        "@id": "https://gtkthemingguide.surajmandal.in/#website"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Gtk Theming Guide",
+          "item": "https://gtkthemingguide.surajmandal.in/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Creating Gtk Themes",
+          "item": "https://gtkthemingguide.surajmandal.in/creating_gtk_themes.html"
+        }
+      ]
+    }
+  ]
+}
+    </script>
+    <!-- /static:head -->
+    <link rel="icon" href="_media/logo.png" type="image/png" />
+    <link rel="favicon" type="image/png" href="_media/logo.png" />
+    <link rel="stylesheet" href="custom.css">
+    <!-- Umami Analytics  -->
+    <script defer src="https://umami.oci.mandalsuraj.com/script.js"
+        data-website-id="661aabc9-f830-458a-9b4a-fde6440f1d0e"></script>
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-3N4WMPMVTM"></script>
+    <script>
+            window.dataLayer = window.dataLayer || [];
+            function gtag() { dataLayer.push(arguments); }
+            gtag('js', new Date());
+
+            gtag('config', 'G-3N4WMPMVTM');
+    </script>
+    <!-- END -->
+    <link rel="stylesheet" href="//unpkg.com/docsify@5.1.0/lib/themes/vue.css">
+    <noscript>
+        <style>
+            body { overflow-y: auto !important; }
+            @media (max-width: 768px) {
+                .sidebar { position: static !important; width: auto !important; }
+            }
+        </style>
+    </noscript>
+</head>
+
+<body>
+    <!-- static:content -->
+    <div id="app" data-page="creating_gtk_themes" style="--theme-color:#EE6C62;display:contents;font:inherit;text-align:inherit">
+<main>
+<aside class="sidebar">
+<h1 class="app-name"><a class="app-name-link" href="./">Gtk Theming Guide</a></h1>
+<div class="sidebar-nav">
+<ul>
+<li><a href="getting_started.html">Getting Started</a></li>
+<li><a href="creating_gtk_themes.html">Creating Gtk Themes</a></li>
+<li><a href="faq_gtk_themes.html">FAQ Gtk Themes</a></li>
+<li><a href="creating_icon_theme.html">Creating Icon Theme</a></li>
+<li><a href="further_reading.html">Further Reading</a></li>
+<li><a href="CREDITS.html">Credits</a></li>
+</ul>
+</div>
+</aside>
+<section class="content">
+<article id="main" class="markdown-section">
+<h2 id="study-a-premade-gtk3-theme"><a href="#study-a-premade-gtk3-theme" class="anchor"><span>Study A Premade GTK3 Theme</span></a></h2>
+<p>To create a GTK3 theme, developers can start with an empty file or they can use a pre-existing theme as a template. It may help beginners to start with a pre-existing theme. For instance, a theme can be copied to the user&#39;s home folder and then the developer can start editing the files.</p>
+<p>The general format for a GTK3 theme is to create a folder named after the theme. Then, create a sub-directory called &quot;gtk-3.0&quot; and create a file inside of it named &quot;gtk.css&quot;. In the &quot;gtk.css&quot; file, use CSS code to control how the theme will look. Move the theme to ~/.themes for testing purposes. Use the newly created theme and make changes as necessary. If desired, developers can add additional components to the theme for GTK2, Openbox, Metacity, Unity, etc.</p>
+<blockquote>
+<p>To explain how to create themes, we will study the &quot;Ambiance&quot; theme, which is usually found at /usr/share/themes/Ambiance. This directory contains the below listed sub-directories and a file named &quot;index.theme&quot;.</p>
+</blockquote>
+<ul>
+<li>gtk-2.0</li>
+<li>gtk-3.0</li>
+<li>metacity-1</li>
+<li>unity</li>
+</ul>
+<br />
+"**index.theme**" contains metadata (such as the theme's name) and some important settings (such as the button layout). Below is the "index.theme" file for "Ambiance".<p>code :</p>
+<pre data-lang="sh" class="language-sh"><code class="lang-sh language-sh">[Desktop Entry]
+Type=X-GNOME-Metatheme
+Name=Ambiance
+Comment=Ubuntu Ambiance theme
+Encoding=UTF-8
+
+[X-GNOME-Metatheme]
+GtkTheme=Ambiance
+MetacityTheme=Ambiance
+IconTheme=ubuntu-mono-dark
+CursorTheme=DMZ-White
+ButtonLayout=close,minimize,maximize:
+X-Ubuntu-UseOverlayScrollbars=true</code></pre>
+<br /><p>The &quot;<strong>gtk-3.0</strong>&quot; directory contains files for GTK3. Instead of &quot;gtkrc&quot;, GTK3 uses &quot;gtk.css&quot; as the main theme file. In the Ambiance theme, the file contains one line - &#39;@import url(&quot;gtk-main.css&quot;);&#39;. The &quot;settings.ini&quot; file contains important theme-wide settings. GTK3 themes use an &quot;apps&quot; directory for the same purpose as GTK2. The &quot;assets&quot; directory contains images for radio buttons, check-boxes, etc. Below are the contents of /usr/share/themes/Ambiance/gtk-3.0/gtk-main.css</p>
+<p>code :</p>
+<pre data-lang="css" class="language-css"><code class="lang-css language-css">/*default color scheme */
+@define-color bg_color #f2f1f0;
+@define-color fg_color #4c4c4c;
+@define-color base_color #ffffff;
+@define-color text_color #3C3C3C;
+@define-color selected_bg_color #f07746;
+@define-color selected_fg_color #ffffff;
+@define-color tooltip_bg_color #000000;
+@define-color tooltip_fg_color #ffffff;
+
+/* misc colors used by gtk+
+ *
+ * Gtk doesn't currently expand color variables for style properties. Thus,
+ * gtk-widgets.css uses literal color names, but includes a comment containing
+ * the name of the variable. Please remember to change values there as well
+ * when changing one of the variables below.
+ */
+@define-color info_fg_color rgb (181, 171, 156);
+@define-color info_bg_color rgb (252, 252, 189);
+@define-color warning_fg_color rgb (173, 120, 41);
+@define-color warning_bg_color rgb (250, 173, 61);
+@define-color question_fg_color rgb (97, 122, 214);
+@define-color question_bg_color rgb (138, 173, 212);
+@define-color error_fg_color rgb (235, 235, 235);
+@define-color error_bg_color rgb (223, 56, 44);
+@define-color link_color @selected_bg_color;
+@define-color success_color #4e9a06;
+@define-color error_color #df382c;
+
+/* theme common colors */
+@define-color button_bg_color shade (@bg_color, 1.02); /*shade (#cdcdcd, 1.08);*/
+@define-color notebook_button_bg_color shade (@bg_color, 1.02);
+@define-color button_insensitive_bg_color mix (@button_bg_color, @bg_color, 0.6);
+@define-color dark_bg_color #3c3b37;
+@define-color dark_fg_color #dfdbd2;
+
+@define-color backdrop_fg_color mix (@bg_color, @fg_color, 0.8);
+@define-color backdrop_text_color mix (@base_color, @text_color, 0.8);
+@define-color backdrop_dark_fg_color mix (@dark_bg_color, @dark_fg_color, 0.75);
+/*@define-color backdrop_dark_bg_color mix (@dark_bg_color, @dark_fg_color, 0.75);*/
+@define-color backdrop_selected_bg_color shade (@bg_color, 0.92);
+@define-color backdrop_selected_fg_color @fg_color;
+
+@define-color focus_color alpha (@selected_bg_color, 0.5);
+@define-color focus_bg_color alpha (@selected_bg_color, 0.1);
+
+@define-color shadow_color alpha(black, 0.5);
+
+@define-color osd_fg_color #eeeeec;
+@define-color osd_bg_color alpha(#202526, 0.7);
+@define-color osd_border_color alpha(black, 0.7);
+
+@import url(&quot;gtk-widgets-borders.css&quot;);
+@import url(&quot;gtk-widgets-assets.css&quot;);
+@import url(&quot;gtk-widgets.css&quot;);
+@import url(&quot;apps/geary.css&quot;);
+@import url(&quot;apps/unity.css&quot;);
+@import url(&quot;apps/baobab.css&quot;);
+@import url(&quot;apps/gedit.css&quot;);
+@import url(&quot;apps/nautilus.css&quot;);
+@import url(&quot;apps/gnome-panel.css&quot;);
+@import url(&quot;apps/gnome-terminal.css&quot;);
+@import url(&quot;apps/gnome-system-log.css&quot;);
+@import url(&quot;apps/unity-greeter.css&quot;);
+@import url(&quot;apps/glade.css&quot;);
+@import url(&quot;apps/california.css&quot;);
+@import url(&quot;apps/software-center.css&quot;);
+@import url(&quot;public-colors.css&quot;);</code></pre>
+<br><p>The &quot;<strong>gtk-2.0</strong>&quot; directory contains files for GTK2 such as a &quot;gtkrc&quot; file and an &quot;apps&quot; directory that contains application-specific GTK settings. The &quot;gtkrc&quot; file is the main CSS-file for the GTK2 portion of the theme. Below are the contents of /usr/share/themes/Ambiance/gtk-2.0/apps/nautilus.rc</p>
+<p>code :</p>
+<pre data-lang="css" class="language-css"><code class="lang-css language-css"># ==============================================================================
+# NAUTILUS SPECIFIC SETTINGS
+# ==============================================================================
+
+style &quot;nautilus_info_pane&quot; {
+   bg[NORMAL] = @bg_color
+}
+
+widget_class &quot;*Nautilus*&lt;GtkNotebook&gt;*&lt;GtkEventBox&gt;&quot; style &quot;nautilus_info_pane&quot;
+widget_class &quot;*Nautilus*&lt;GtkButton&gt;&quot; style &quot;notebook_button&quot;
+widget_class &quot;*Nautilus*&lt;GtkButton&gt;*&lt;GtkLabel&gt;&quot; style &quot;notebook_button&quot;</code></pre>
+<br><p>The &quot;<strong>metacity-1</strong>&quot; folder contains images that the Metacity window-manager uses for buttons (such as the &quot;close window&quot; button). This directory also contains a file named &quot;metacity-theme-1.xml&quot; that contain&#39;s the theme&#39;s metadata (like the developer&#39;s name) and styling. However, the Metacity portion of the theme uses XML rather than CSS.</p>
+<p>Some themes may contain other directories. For instance, &quot;<strong>xfwm4</strong>&quot;. The &quot;xfwm4&quot; directory contains <code>*</code>.xpm files, <code>*</code>.png images (in the &quot;png&quot; folder), a &quot;README&quot; file, and a &quot;themerc&quot; file which contains settings (as seen below).</p>
+<pre data-lang="sh" class="language-sh"><code class="lang-sh language-sh">/usr/share/themes/Clearlooks-Phenix/xfwm4/themerc</code></pre>
+<p>code :</p>
+<pre data-lang="md" class="language-md"><code class="lang-md language-md"># Clearlooks XFWM4 by Casey Kirsle
+
+show_app_icon=true
+active_text_color=#FFFFFF
+inactive_text_color=#939393
+title_shadow_active=frame
+title_shadow_inactive=false
+button_layout=O|HMC
+button_offset=2
+button_spacing=2
+full_width_title=true
+maximized_offset=0
+title_vertical_offset_active=1
+title_vertical_offset_inactive=1</code></pre>
+<br /><h2 id="importing-style-sheets"><a href="#importing-style-sheets" class="anchor"><span>Importing style sheets</span></a></h2>
+<p>GTK+ supports the CSS @import rule, in order to load another style sheet in addition to the currently parsed one.</p>
+<p>The syntax for @import rules is as follows:</p>
+<p>〈import rule〉 = @import [ 〈url〉 | 〈string〉 ]
+〈url〉 = url( 〈string〉 )</p>
+<blockquote>
+<p>An example for using the @import rule</p>
+</blockquote>
+<pre data-lang="css" class="language-css"><code class="lang-css language-css">   @import url(&quot;path/to/common.css&quot;);</code></pre>
+<h2 id="selectors"><a href="#selectors" class="anchor"><span>Selectors</span></a></h2>
+<p>Selectors work very similar to the way they do in CSS.  </p>
+<p>All widgets have one or more CSS nodes with element names and style classes. When style classes are used in selectors, they have to be prefixed with a period. Widget names can be used in selectors like IDs. When used in a selector, widget names must be prefixed with a # character.  </p>
+<p>In more complicated situations, selectors can be combined in various ways. To require that a node satisfies several conditions, combine several selectors into one by concatenating them. To only match a node when it occurs inside some other node, write the two selectors after each other, separated by whitespace. To restrict the match to direct children of the parent node, insert a &gt; character between the two selectors.  </p>
+<h3 id="examples"><a href="#examples" class="anchor"><span>Examples</span></a></h3>
+<p><strong>Theme labels that are descendants of a window</strong></p>
+<pre data-lang="css" class="language-css"><code class="lang-css language-css">window label {
+ background-color: #898989;
+}</code></pre>
+<p><strong>Theme notebooks, and anything within</strong></p>
+<pre data-lang="css" class="language-css"><code class="lang-css language-css">notebook {
+ background-color: #a939f0;
+}</code></pre>
+<p><strong>Theme combo boxes, and entries that are direct children of a notebook</strong></p>
+<pre data-lang="css" class="language-css"><code class="lang-css language-css">combobox,
+notebook &gt; entry {
+ color: @fg_color;
+ background-color: #1209a2;
+}</code></pre>
+<p><strong>Theme any widget within a GtkBox</strong></p>
+<pre data-lang="css" class="language-css"><code class="lang-css language-css">box *  {
+ font: 20px Sans;
+}</code></pre>
+<p><strong>Theme a label named title-label</strong></p>
+<pre data-lang="css" class="language-css"><code class="lang-css language-css">label#title-label {
+ font: 15px Sans;
+}</code></pre>
+<p><strong>Theme any widget named main-entry</strong></p>
+<pre data-lang="css" class="language-css"><code class="lang-css language-css">#main-entry {
+ background-color: #f0a810;
+}</code></pre>
+<p><strong>Theme all widgets with the style class entry</strong></p>
+<pre data-lang="css" class="language-css"><code class="lang-css language-css">.entry {
+ color: #39f1f9;
+}</code></pre>
+<p><strong>Theme the entry of a GtkSpinButton</strong></p>
+<pre data-lang="css" class="language-css"><code class="lang-css language-css">spinbutton entry {
+ color: #900185;
+}</code></pre>
+<p>It is possible to select CSS nodes depending on their position amongst their siblings by applying pseudo-classes to the selector, like :first-child, :last-child or :nth-child(even). When used in selectors, pseudo-classes must be prefixed with a : character.</p>
+<p><strong>Theme labels in the first notebook tab</strong></p>
+<pre data-lang="css" class="language-css"><code class="lang-css language-css">notebook tab:first-child label {
+ color: #89d012;
+}</code></pre>
+<blockquote>
+<p>Another use of pseudo-classes is to match widgets depending on their state. The available pseudo-classes for widget states are :active, :hover :disabled, :selected, :focus, :indeterminate, :checked and :backdrop. In addition, the following pseudo-classes don&#39;t have a direct equivalent as a widget state: :dir(ltr) and :dir(rtl) (for text direction), :link and :visited (for links) and :drop(active) (for highlighting drop targets). Widget state pseudo-classes may only apply to the last element in a selector. </p>
+</blockquote>
+<p><strong>Theme pressed buttons</strong></p>
+<pre data-lang="css" class="language-css"><code class="lang-css language-css">button:active {
+ background-color: #0274d9;
+}</code></pre>
+<p><strong>Theme buttons with the mouse pointer over it</strong></p>
+<pre data-lang="css" class="language-css"><code class="lang-css language-css">button:hover {
+ background-color: #3085a9;
+}</code></pre>
+<p><strong>Theme insensitive widgets</strong></p>
+<pre data-lang="css" class="language-css"><code class="lang-css language-css">*:disabled {
+ background-color: #320a91;
+}</code></pre>
+<p><strong>Theme checkbuttons that are checked</strong></p>
+<pre data-lang="css" class="language-css"><code class="lang-css language-css">checkbutton:checked {
+ background-color: #56f9a0;
+}</code></pre>
+<p><strong>Theme focused labels</strong></p>
+<pre data-lang="css" class="language-css"><code class="lang-css language-css">label:focus {
+ background-color: #b4940f;
+}</code></pre>
+<p><strong>Theme inconsistent checkbuttons</strong></p>
+<pre data-lang="css" class="language-css"><code class="lang-css language-css">checkbutton:indeterminate {
+ background-color: #20395a;
+}</code></pre>
+<p>To determine the effective style for a widget, all the matching rule sets are merged. As in CSS, rules apply by specificity, so the rules whose selectors more closely match a node will take precedence over the others.</p>
+<p>The full syntax for selectors understood by GTK+ can be found in the table below. The main difference to CSS is that GTK+ does not currently support attribute selectors.</p>
+<h3 id="a-table-of-selectors-used-by-gtk-to-style-apps"><a href="#a-table-of-selectors-used-by-gtk-to-style-apps" class="anchor"><span>A table of selectors used by gtk+ to style apps</span></a></h3>
+<table>
+<thead>
+<tr>
+<th>Pattern</th>
+<th>Matches</th>
+<th>Reference</th>
+<th>Notes</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>*</td>
+<td>any node</td>
+<td>CSS</td>
+<td></td>
+</tr>
+<tr>
+<td>E</td>
+<td>any node with name E</td>
+<td>CSS</td>
+<td></td>
+</tr>
+<tr>
+<td>E.class</td>
+<td>any E node with the given style class</td>
+<td>CSS</td>
+<td></td>
+</tr>
+<tr>
+<td>E#id</td>
+<td>any E node with the given ID</td>
+<td>CSS</td>
+<td>GTK+ uses the widget name as ID</td>
+</tr>
+<tr>
+<td>E:nth-child({nth-child})</td>
+<td>any E node which is the n-th child of its parent node</td>
+<td>CSS</td>
+<td></td>
+</tr>
+<tr>
+<td>E:nth-last-child({nth-child})</td>
+<td>any E node which is the n-th child of its parent node, counting from the end</td>
+<td>CSS</td>
+<td></td>
+</tr>
+<tr>
+<td>E:first-child</td>
+<td>any E node which is the first child of its parent node</td>
+<td>CSS</td>
+<td></td>
+</tr>
+<tr>
+<td>E:last-child</td>
+<td>any E node which is the last child of its parent node</td>
+<td>CSS</td>
+<td></td>
+</tr>
+<tr>
+<td>E:only-child</td>
+<td>any E node which is the only child of its parent node</td>
+<td>CSS</td>
+<td>Equivalent to E:first-child:last-child</td>
+</tr>
+<tr>
+<td>E:link, E:visited</td>
+<td>any E node which represents a hyperlink, not yet visited (:link) or already visited (:visited)</td>
+<td>CSS</td>
+<td>Corresponds to GTK_STATE_FLAG_LINK and GTK_STATE_FLAGS_VISITED</td>
+</tr>
+<tr>
+<td>E:active, E:hover, E:focus</td>
+<td>any E node which is part of a widget with the corresponding state</td>
+<td>CSS</td>
+<td>Corresponds to GTK_STATE_FLAG_ACTIVE, GTK_STATE_FLAG_PRELIGHT and GTK_STATE_FLAGS_FOCUSED; GTK+ also allows E:prelight and E:focused</td>
+</tr>
+<tr>
+<td>E:disabled</td>
+<td>any E node which is part of a widget which is disabled</td>
+<td>CSS</td>
+<td>Corresponds to GTK_STATE_FLAG_INSENSITIVE; GTK+ also allows E:insensitive</td>
+</tr>
+<tr>
+<td>E:checked</td>
+<td>any E node which is part of a widget (e.g. radio- or checkbuttons) which is checked</td>
+<td>CSS</td>
+<td>Corresponds to GTK_STATE_FLAG_CHECKED</td>
+</tr>
+<tr>
+<td>E:indeterminate</td>
+<td>any E node which is part of a widget (e.g. radio- or checkbuttons) which is in an indeterminate state</td>
+<td>CSS3, CSS4</td>
+<td>Corresponds to GTK_STATE_FLAG_INCONSISTENT; GTK+ also allows E:inconsistent</td>
+</tr>
+<tr>
+<td>E:backdrop, E:selected</td>
+<td>any E node which is part of a widget with the corresponding state</td>
+<td>-</td>
+<td>Corresponds to GTK_STATE_FLAG_BACKDROP, GTK_STATE_FLAG_SELECTED</td>
+</tr>
+<tr>
+<td>E:not({selector})</td>
+<td>any E node which does not match the simple selector {selector}</td>
+<td>CSS</td>
+<td></td>
+</tr>
+<tr>
+<td>E:dir(ltr), E:dir(rtl)</td>
+<td>any E node that has the corresponding text direction</td>
+<td>CSS4</td>
+<td></td>
+</tr>
+<tr>
+<td>E:drop(active)</td>
+<td>any E node that is an active drop target for a current DND operation</td>
+<td>CSS4</td>
+<td></td>
+</tr>
+<tr>
+<td>E F</td>
+<td>any F node which is a descendent of an E node</td>
+<td>CSS</td>
+<td></td>
+</tr>
+<tr>
+<td>E &gt; F</td>
+<td>any F node which is a child of an E node</td>
+<td>CSS</td>
+<td></td>
+</tr>
+<tr>
+<td>E ~ F</td>
+<td>any F node which is preceded by an E node</td>
+<td>CSS</td>
+<td></td>
+</tr>
+<tr>
+<td>E + F</td>
+<td>any F node which is immediately preceded by an E node</td>
+<td>CSS</td>
+<td></td>
+</tr>
+</tbody></table>
+<p>To learn more about selectors in CSS, read the Selectors <a href="https://www.w3.org/TR/css3-selectors/" target="_blank" rel="noopener">module</a> of the CSS specification.</p>
+<h2 id="colors"><a href="#colors" class="anchor"><span>Colors</span></a></h2>
+<p>CSS allows to specify colors in various ways, using numeric values or names from a predefined list of colors. </p>
+<p><strong>Specifying colors in various ways</strong>  </p>
+<pre data-lang="css" class="language-css"><code class="lang-css language-css">   color: transparent;
+   background-color: red;
+   border-top-color: rgb(128,57,0);
+   border-left-color: rgba(10%,20%,30%,0.5);
+   border-right-color: #ff00cc;
+   border-bottom-color: #ffff0000cccc;</code></pre>
+<p><strong>An example for defining colors</strong></p>
+<p>GTK+ adds several additional ways to specify colors.</p>
+<p>{gtk color} = {symbolic color} | {color expression} | {win32 color}</p>
+<p>The first is a reference to a color defined via a @define-color rule. The syntax for @define-color rules is as follows:</p>
+<p>{define color rule} = @define-color {name} {color}</p>
+<p>To refer to the color defined by a @define-color rule, use the name from the rule, prefixed with @.</p>
+<p>{symbolic color} = @{name}</p>
+<pre data-lang="css" class="language-css"><code class="lang-css language-css">@define-color bg_color #f9a039;
+
+* {
+  background-color: @bg_color;
+}</code></pre>
+<h2 id="testing-themes"><a href="#testing-themes" class="anchor"><span>Testing Themes</span></a></h2>
+<p>When creating themes, it may be helpful to test it and tweak the code to get the desired appearance. Such developers may want to use some type of &quot;theme-previewer&quot;. Thankfully, some exist.</p>
+<ul>
+<li>GTK+ Change Theme - This program can change the GTK theme and allow
+developers to preview the theme. The program is composed of one
+window that contains many widgets, thus providing a complete preview
+for the theme. To install this program, type &quot;apt-get install
+gtk-chtheme&quot;.</li>
+<li>GTK Theme Switch - This program allows users to easily change the
+user&#39;s theme. Be sure to have some applications open to view and test
+the theme. To install this program, type &quot;apt-get install
+gtk-theme-switch&quot; and type &quot;gtk-theme-switch2&quot; in a terminal to run
+it.</li>
+<li>LXappearance - This program can change themes, icons, and fonts. PyWF</li>
+<li>PyWF is a Python-based alternative to &quot;The Widget Factory&quot;.</li>
+<li>The Widget Factory - This is an old GTK-previewer. To install this program, type
+&quot;apt-get install thewidgetfactory&quot; and type &quot;twf&quot; in a terminal to
+run it.</li>
+</ul>
+<p><br /><br /></p>
+<h2 id="theme-downloads"><a href="#theme-downloads" class="anchor"><span>Theme Downloads</span></a></h2>
+<ul>
+<li>Cinnamon - <a href="http://gnome-look.org/index.php?xcontentmode=104" target="_blank" rel="noopener">http://gnome-look.org/index.php?xcontentmode=104</a></li>
+<li>Compiz - <a href="http://gnome-look.org/index.php?xcontentmode=102" target="_blank" rel="noopener">http://gnome-look.org/index.php?xcontentmode=102</a></li>
+<li>GNOME Shell - <a href="http://gnome-look.org/index.php?xcontentmode=191" target="_blank" rel="noopener">http://gnome-look.org/index.php?xcontentmode=191</a></li>
+<li>GTK2 - <a href="http://gnome-look.org/index.php?xcontentmode=100" target="_blank" rel="noopener">http://gnome-look.org/index.php?xcontentmode=100</a></li>
+<li>GTK3 - <a href="http://gnome-look.org/index.php?xcontentmode=167" target="_blank" rel="noopener">http://gnome-look.org/index.php?xcontentmode=167</a></li>
+<li>KDE/Qt -
+<a href="http://kde-look.org/index.php?xcontentmode=8x9x10x11x12x13x14x15x16" target="_blank" rel="noopener">http://kde-look.org/index.php?xcontentmode=8x9x10x11x12x13x14x15x16</a></li>
+<li>Linux Mint Themes -
+<a href="http://linuxmint-art.org/index.php?xcontentmode=9x14x100" target="_blank" rel="noopener">http://linuxmint-art.org/index.php?xcontentmode=9x14x100</a></li>
+<li>Metacity - <a href="http://gnome-look.org/index.php?xcontentmode=101" target="_blank" rel="noopener">http://gnome-look.org/index.php?xcontentmode=101</a></li>
+<li>Ubuntu Themes - <a href="http://www.ubuntuthemes.org/" target="_blank" rel="noopener">http://www.ubuntuthemes.org/</a></li>
+</ul>
+<br /><h2 id="further-reading"><a href="#further-reading" class="anchor"><span>Further Reading</span></a></h2>
+<ul>
+<li>Gtk+ CSS Overview - <a href="https://developer.gnome.org/gtk3/stable/chap-css-overview.html" target="_blank" rel="noopener">https://developer.gnome.org/gtk3/stable/chap-css-overview.html</a></li>
+<li>Graphical User Interface (GUI) Reading Guide -
+<a href="http://www.linux.org/threads/gui-reading-guide.6471/" target="_blank" rel="noopener">http://www.linux.org/threads/gui-reading-guide.6471/</a></li>
+<li>GTK - <a href="http://www.linux.org/threads/understanding-gtk.6291/" target="_blank" rel="noopener">http://www.linux.org/threads/understanding-gtk.6291/</a></li>
+<li>Introduction to Glade -
+<a href="http://www.linux.org/threads/introduction-to-glade.7142/" target="_blank" rel="noopener">http://www.linux.org/threads/introduction-to-glade.7142/</a></li>
+<li>Desktop Environment vs Window Managers -
+<a href="http://www.linux.org/threads/desktop-environment-vs-window-managers.7802/" target="_blank" rel="noopener">http://www.linux.org/threads/desktop-environment-vs-window-managers.7802/</a></li>
+<li>Official GTK+ 3 Reference Manual -
+<a href="https://developer.gnome.org/gtk3/stable/" target="_blank" rel="noopener">https://developer.gnome.org/gtk3/stable/</a></li>
+<li>GtkCssProvider -
+<a href="https://developer.gnome.org/gtk3/stable/GtkCssProvider.html" target="_blank" rel="noopener">https://developer.gnome.org/gtk3/stable/GtkCssProvider.html</a></li>
+</ul>
+</article>
+</section>
+</main>
+</div>
+    <!-- /static:content -->
+    <script src="site.js"></script>
+    <script async src="//unpkg.com/docsify@5.1.0/lib/plugins/ga.min.js"></script>
+    <script async src="//unpkg.com/docsify@5.1.0/lib/plugins/disqus.min.js"></script>
+    <script async src="//unpkg.com/docsify@5.1.0/lib/plugins/search.min.js"></script>
+    <script async src="//unpkg.com/docsify-edit-on-github@1.0.3/index.js"></script>
+    <script async src="//unpkg.com/docsify@5.1.0/lib/docsify.min.js"></script>
+    <script src="//unpkg.com/docsify-pagination@2.10.1/dist/docsify-pagination.min.js"></script>
+</body>
+
+</html>

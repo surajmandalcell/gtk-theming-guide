@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- static:head -->
+    <title>Creating an icon theme for Linux: folders, index.theme and cursors</title>
+    <meta name="description" content="Where Linux icon themes are stored, how their folders and index.theme file are structured, which permissions to set, and how cursor themes work.">
+    <link rel="canonical" href="https://gtkthemingguide.surajmandal.in/creating_icon_theme.html">
+    <link rel="alternate" type="text/markdown" href="https://gtkthemingguide.surajmandal.in/creating_icon_theme.md">
+    <meta property="og:site_name" content="Gtk Theming Guide">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="Creating an icon theme for Linux: folders, index.theme and cursors">
+    <meta property="og:description" content="Where Linux icon themes are stored, how their folders and index.theme file are structured, which permissions to set, and how cursor themes work.">
+    <meta property="og:url" content="https://gtkthemingguide.surajmandal.in/creating_icon_theme.html">
+    <meta property="og:image" content="https://gtkthemingguide.surajmandal.in/_media/home_img_header.png">
+    <meta property="og:image:width" content="1024">
+    <meta property="og:image:height" content="512">
+    <meta property="og:image:alt" content="Two Linux penguin logos, one on a light background and one on a dark background">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Creating an icon theme for Linux: folders, index.theme and cursors">
+    <meta name="twitter:description" content="Where Linux icon themes are stored, how their folders and index.theme file are structured, which permissions to set, and how cursor themes work.">
+    <meta name="twitter:image" content="https://gtkthemingguide.surajmandal.in/_media/home_img_header.png">
+    <meta name="twitter:image:alt" content="Two Linux penguin logos, one on a light background and one on a dark background">
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebSite",
+      "@id": "https://gtkthemingguide.surajmandal.in/#website",
+      "name": "Gtk Theming Guide",
+      "url": "https://gtkthemingguide.surajmandal.in/",
+      "description": "A beginner guide to making your own GTK 3 theme and icon theme on Linux, with GTK CSS selectors, theme file locations, GTK Inspector and theme testing.",
+      "inLanguage": "en",
+      "publisher": {
+        "@type": "Person",
+        "name": "Suraj Mandal",
+        "url": "https://github.com/surajmandalcell"
+      }
+    },
+    {
+      "@type": "TechArticle",
+      "@id": "https://gtkthemingguide.surajmandal.in/creating_icon_theme.html#page",
+      "url": "https://gtkthemingguide.surajmandal.in/creating_icon_theme.html",
+      "headline": "Creating an icon theme for Linux: folders, index.theme and cursors",
+      "mainEntityOfPage": "https://gtkthemingguide.surajmandal.in/creating_icon_theme.html",
+      "name": "Creating an icon theme for Linux: folders, index.theme and cursors",
+      "description": "Where Linux icon themes are stored, how their folders and index.theme file are structured, which permissions to set, and how cursor themes work.",
+      "inLanguage": "en",
+      "image": "https://gtkthemingguide.surajmandal.in/_media/home_img_header.png",
+      "author": {
+        "@type": "Person",
+        "name": "Suraj Mandal",
+        "url": "https://github.com/surajmandalcell"
+      },
+      "license": "https://www.gnu.org/licenses/gpl-3.0.html",
+      "isPartOf": {
+        "@id": "https://gtkthemingguide.surajmandal.in/#website"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Gtk Theming Guide",
+          "item": "https://gtkthemingguide.surajmandal.in/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Creating Icon Theme",
+          "item": "https://gtkthemingguide.surajmandal.in/creating_icon_theme.html"
+        }
+      ]
+    }
+  ]
+}
+    </script>
+    <!-- /static:head -->
+    <link rel="icon" href="_media/logo.png" type="image/png" />
+    <link rel="favicon" type="image/png" href="_media/logo.png" />
+    <link rel="stylesheet" href="custom.css">
+    <!-- Umami Analytics  -->
+    <script defer src="https://umami.oci.mandalsuraj.com/script.js"
+        data-website-id="661aabc9-f830-458a-9b4a-fde6440f1d0e"></script>
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-3N4WMPMVTM"></script>
+    <script>
+            window.dataLayer = window.dataLayer || [];
+            function gtag() { dataLayer.push(arguments); }
+            gtag('js', new Date());
+
+            gtag('config', 'G-3N4WMPMVTM');
+    </script>
+    <!-- END -->
+    <link rel="stylesheet" href="//unpkg.com/docsify@5.1.0/lib/themes/vue.css">
+    <noscript>
+        <style>
+            body { overflow-y: auto !important; }
+            @media (max-width: 768px) {
+                .sidebar { position: static !important; width: auto !important; }
+            }
+        </style>
+    </noscript>
+</head>
+
+<body>
+    <!-- static:content -->
+    <div id="app" data-page="creating_icon_theme" style="--theme-color:#EE6C62;display:contents;font:inherit;text-align:inherit">
+<main>
+<aside class="sidebar">
+<h1 class="app-name"><a class="app-name-link" href="./">Gtk Theming Guide</a></h1>
+<div class="sidebar-nav">
+<ul>
+<li><a href="getting_started.html">Getting Started</a></li>
+<li><a href="creating_gtk_themes.html">Creating Gtk Themes</a></li>
+<li><a href="faq_gtk_themes.html">FAQ Gtk Themes</a></li>
+<li><a href="creating_icon_theme.html">Creating Icon Theme</a></li>
+<li><a href="further_reading.html">Further Reading</a></li>
+<li><a href="CREDITS.html">Credits</a></li>
+</ul>
+</div>
+</aside>
+<section class="content">
+<article id="main" class="markdown-section">
+<h2 id="creating-icon-theme"><a href="#creating-icon-theme" class="anchor"><span>Creating Icon Theme</span></a></h2>
+<p>Not only can Linux users customize the desktop theme, but they can also change the icons. Icon-theme packs are easy to make, install, and obtain. Many Linux users may find it helpful to learn how to change icons, edit them, get more, etc.</p>
+<h2 id="icon-location"><a href="#icon-location" class="anchor"><span>Icon Location</span></a></h2>
+<p>Icons may be stored in &quot;<del>/.icons&quot; or &quot;/usr/share/icons&quot;. Icons that are in &quot;</del>/.icons&quot; are only accessible to the owner of that home folder. While icons in &quot;/usr/share/icons&quot; are global-icons that are accessible by all users. &quot;/usr/share/pixmaps&quot; contains icons that are installed or used by various applications and software packages.</p>
+<h2 id="icon-searching"><a href="#icon-searching" class="anchor"><span>Icon Searching</span></a></h2>
+<p>Applications that are looking for an icon will first look in &quot;~/.icons&quot;. Next, the application will try &quot;/usr/share/icons&quot;, and then &quot;/usr/share/pixmaps&quot;.</p>
+<h2 id="icon-theme"><a href="#icon-theme" class="anchor"><span>Icon Theme</span></a></h2>
+<p>An icon theme has a specific structure/format that must be used to create a usable icon-pack. Inside the icon directories (&quot;~/.icons&quot; and &quot;/usr/share/icons&quot;), each icon theme has its own folder that is named after the icon-theme. Within the icon-theme&#39;s directory are several folders and some important files. For instance, an icon-theme may contain the below listed directories and files.
+Directories</p>
+<ul>
+<li>8x8</li>
+<li>16x16</li>
+<li>22x22</li>
+<li>24x24</li>
+<li>32x32</li>
+<li>48x48</li>
+<li>52x52</li>
+<li>128x128</li>
+<li>240x240</li>
+<li>256x256</li>
+<li>512x512</li>
+<li>scalable</li>
+<li>scalable-up-to-32</li>
+<li>Files</li>
+<li>AUTHORS</li>
+<li>CONTRIBUTORS</li>
+<li>COPYING</li>
+<li>cursor.theme</li>
+<li>icon-theme.cache</li>
+<li>index.theme</li>
+<li>Adwaita-Icon-Theme-Folder.jpg</li>
+</ul>
+<p>The directories contain images and icons with the specified dimensions used as the folder names (in pixels).</p>
+<p>However, &quot;scalable&quot; and &quot;scalable-up-to-32&quot; contain SVG files. The SVG files in &quot;scalable-up-to-32&quot; can be used without issues when used at 32-pixels or below. Within each directory are more folders as listed and described below. Each of these sub-directories may contain SVG, PNG, or XPM files (PNG is recommended).</p>
+<p>Each file must use a particular name so that the desktop system can find the icon that it needs. Soft-links (shortcuts) are permitted because they allow developers to create one image that can be the icon for many uses (such as using the same image for all types of mount optical disks).</p>
+<p>To learn more about the filenames for icons, refer to the naming specification - <a href="http://standards.freedesktop.org/icon-naming-spec/icon-naming-spec-latest.html" target="_blank" rel="noopener">freedesktop referance page</a></p>
+<ul>
+<li>actions - Icons for actions (such as redo, close, play, etc.) that may be seen in toolbars, menus, buttons, etc.</li>
+<li>animations - Images that are used to make animated icons (such as &quot;loading spinners&quot; or disc-burning progress)</li>
+<li>apps - Icons for specific applications or for applications of a general type</li>
+<li>categories - Icons for various application categories</li>
+<li>devices - Icons for devices such as mounted storage media, optical disks, iPods, phones, printers, etc.</li>
+<li>emblems - Icons for tags and file properties (such as the &quot;unreadable&quot; or &quot;soft-link&quot; symbol)</li>
+<li>emotes - Emoticons/Emojis</li>
+<li>International - Icons representing different languages/nations</li>
+<li>mimetypes (or mimes) - Icons for various mimetypes; these are typically used as the icons for files</li>
+<li>places - Icons for folders, servers, trash-bin, etc.</li>
+<li>search - Images for search-related icons</li>
+<li>status - Icons used for notifications (like &quot;error&quot;, &quot;warning&quot;, etc.), battery level, audio volume, network status, etc.</li>
+<li>stock - Miscellaneous</li>
+<li>web - Icons for web-apps (like the web-apps commonly seen in the Unity dashboard)</li>
+</ul>
+<p>The icon images themselves can be made using Gimp (when making PNG files) and Inkscape (when making SVG files). All icon images must be a perfect square. Thus, the &quot;32x32&quot; icons must be 32 pixels tall and 32 pixels wide. RGBa is recommended, especially for the transparency layer (alpha-channel).</p>
+<p>Some icon-themes (like &quot;Humanity&quot;) use a slightly different format. The &quot;Humanity&quot; icon-pack contains folders for each icon context (emotes, devices, places, etc.) and then the different sizes as sub-directories. The sub-directories for each icon size uses the name format &quot;22&quot; rather than &quot;22x22&quot;.</p>
+<p>The files in the root of the icon-theme each have a particular purpose as described below.</p>
+<p>AUTHORS - List of authors and possibly their contact information and website</p>
+<p>CONTRIBUTORS - List of people that helped with the project</p>
+<p>COPYING - The license (such as GPL)</p>
+<p>cursor.theme - Cursor-theme information</p>
+<p>icon-theme.cache - Icon cache that are used as memory mapped files; the files directly map the icons files, thus reducing the time to find a needed icon</p>
+<p>index.theme - The icon-theme description file; encoded in UTF-8</p>
+<p>FUN FACT: The &quot;gtk-update-icon-cache&quot; command can be used to update/refresh the icon cache files.</p>
+<p>Sample index.theme
+Code:</p>
+<pre data-lang="" class="language-"><code class="lang- language-">[Icon Theme]
+Name=Theme_Name
+Name[ca]=Translated_Name
+Name[cs]=Translated_Name
+Name[da]=Translated_Name
+Comment=Theme_Description
+Comment[ca]=Translated_Theme_Description
+Comment[cs]=Translated_Theme_Description
+Comment[da]=Translated_Theme_Description
+Inherits=Name_a_Theme_to_use_as_a_Fallback</code></pre>
+<h2 id="kde-specific-settings"><a href="#kde-specific-settings" class="anchor"><span>KDE specific settings</span></a></h2>
+<pre data-lang="" class="language-"><code class="lang- language-">DisplayDepth=32
+LinkOverlay=link_overlay
+LockOverlay=lock_overlay
+ZipOverlay=zip_overlay
+DesktopDefault=48
+DesktopSizes=16,22,32,48,64,72,96,128
+ToolbarDefault=22
+ToolbarSizes=16,22,32,48
+MainToolbarDefault=22
+MainToolbarSizes=16,22,32,48
+SmallDefault=16
+SmallSizes=16
+PanelDefault=32
+PanelSizes=16,22,32,48,64,72,96,128</code></pre>
+<h2 id="list-all-directories"><a href="#list-all-directories" class="anchor"><span>List all directories</span></a></h2>
+<pre data-lang="" class="language-"><code class="lang- language-">Directories=8x8/emblems,16x16/actions,16x16/apps,</code></pre>
+<h2 id="specify-the-context-size-and-type-of-each-directory"><a href="#specify-the-context-size-and-type-of-each-directory" class="anchor"><span>Specify the context, size, and type of each directory</span></a></h2>
+<pre data-lang="" class="language-"><code class="lang- language-">[8x8/emblems]
+Context=Emblems
+Size=8
+Type=Fixed</code></pre>
+<p>Installing and Removing Icons
+Icon themes can be installed by placing the icon-pack in one of the proper icon directories. If the icons are placed in &quot;/usr/share/icons&quot;, then ensure that the owner is &quot;Root&quot; and the proper permissions are set so that all users can read the files.</p>
+<p>To recursively set the proper permissions and ownership to all folders and files in the icon-pack, execute the below commands. Open a terminal in &quot;/usr/share/icons&quot; before executing the commands.</p>
+<p>Code:</p>
+<pre data-lang="" class="language-"><code class="lang- language-">chown -R root:root ./THEME_NAME
+find ./THEME_NAME -type d -exec chmod 755 {} \;
+find ./THEME_NAME -type f -exec chmod 644 {} \;</code></pre>
+<p>NOTE: Directories must use &quot;755&quot; permissions (drwxr-xr-x) and files must use &quot;644&quot; permissions (rw-r--r--). This is better for security while ensuring that users and programs can access the data.</p>
+<p>To remove icon themes, delete the icon-pack&#39;s directory.</p>
+<p>Obtaining Icons</p>
+<p>Icons can be obtained via the repositories or from various websites.</p>
+<p>GNOME-Look - <a href="http://gnome-look.org/index.php?xcontentmode=120x121" target="_blank" rel="noopener">http://gnome-look.org/index.php?xcontentmode=120x121</a></p>
+<p>Noobs Lab - <a href="http://www.noobslab.com/p/themes-icons.html" target="_blank" rel="noopener">http://www.noobslab.com/p/themes-icons.html</a></p>
+<p>Changing Icons
+Most theme changers also provide an interface for changing the icons. Such applications include &quot;Ubuntu Tweak&quot;, &quot;Unity Tweak Tool&quot;, &quot;Appearance&quot;, and others.</p>
+<h2 id="cursors"><a href="#cursors" class="anchor"><span>Cursors</span></a></h2>
+<p>Cursors are also found in &quot;~/.icons&quot; and &quot;/usr/share/icons&quot;. Cursor-themes use a similar format. However, the folder contains a &quot;cursors&quot; directory and two files - &quot;cursor.theme&quot; and &quot;index.theme&quot;. Inside of the &quot;cursors&quot; directory are files that are each named after each type of cursor (top_left_corner, help, move, grabbing, etc.).</p>
+<p>These files are &quot;X11 cursor images&quot; and they have the &quot;image/x-xcursor&quot; mimetype. This type of image file contains multiple images. Each contained image is 48, 32, and 24 pixels in height and width; the images support the alpha-layer (transparency/RGBa). Gimp supports X11 cursor images and represents the contained sub-images as different layers. Each layer must be named using the format &quot;(SIZEpx)_1 (50ms) (replace)&quot;, where &quot;SIZE&quot; is the width/height in pixels.</p>
+<p>All cursors that are drawn in these images must be in the center of the space (whether the space be 48x48 pixels or some other size).</p>
+</article>
+</section>
+</main>
+</div>
+    <!-- /static:content -->
+    <script src="site.js"></script>
+    <script async src="//unpkg.com/docsify@5.1.0/lib/plugins/ga.min.js"></script>
+    <script async src="//unpkg.com/docsify@5.1.0/lib/plugins/disqus.min.js"></script>
+    <script async src="//unpkg.com/docsify@5.1.0/lib/plugins/search.min.js"></script>
+    <script async src="//unpkg.com/docsify-edit-on-github@1.0.3/index.js"></script>
+    <script async src="//unpkg.com/docsify@5.1.0/lib/docsify.min.js"></script>
+    <script src="//unpkg.com/docsify-pagination@2.10.1/dist/docsify-pagination.min.js"></script>
+</body>
+
+</html>

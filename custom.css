@@ -15,3 +15,7 @@ a:active{
   height:32px;
   text-decoration: none;
 }
+
+.markdown-section img{
+  height:auto;
+}

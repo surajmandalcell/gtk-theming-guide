@@ -3,10 +3,79 @@
 
 <head>
     <meta charset="UTF-8">
-    <title>Gtk Theming Guide</title>
     <meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1" />
-    <meta name="description" content="Description">
-    <meta name="viewport" content="width=device-width, user-scalable=no, initial-scale=1.0, maximum-scale=1.0, minimum-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- static:head -->
+    <title>Gtk Theming Guide: how to create your own GTK theme</title>
+    <meta name="description" content="A beginner guide to making your own GTK 3 theme and icon theme on Linux, with GTK CSS selectors, theme file locations, GTK Inspector and theme testing.">
+    <link rel="canonical" href="https://gtkthemingguide.surajmandal.in/">
+    <link rel="alternate" type="text/markdown" href="https://gtkthemingguide.surajmandal.in/index.md">
+    <meta property="og:site_name" content="Gtk Theming Guide">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Gtk Theming Guide: how to create your own GTK theme">
+    <meta property="og:description" content="A beginner guide to making your own GTK 3 theme and icon theme on Linux, with GTK CSS selectors, theme file locations, GTK Inspector and theme testing.">
+    <meta property="og:url" content="https://gtkthemingguide.surajmandal.in/">
+    <meta property="og:image" content="https://gtkthemingguide.surajmandal.in/_media/home_img_header.png">
+    <meta property="og:image:width" content="1024">
+    <meta property="og:image:height" content="512">
+    <meta property="og:image:alt" content="Two Linux penguin logos, one on a light background and one on a dark background">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Gtk Theming Guide: how to create your own GTK theme">
+    <meta name="twitter:description" content="A beginner guide to making your own GTK 3 theme and icon theme on Linux, with GTK CSS selectors, theme file locations, GTK Inspector and theme testing.">
+    <meta name="twitter:image" content="https://gtkthemingguide.surajmandal.in/_media/home_img_header.png">
+    <meta name="twitter:image:alt" content="Two Linux penguin logos, one on a light background and one on a dark background">
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebSite",
+      "@id": "https://gtkthemingguide.surajmandal.in/#website",
+      "name": "Gtk Theming Guide",
+      "url": "https://gtkthemingguide.surajmandal.in/",
+      "description": "A beginner guide to making your own GTK 3 theme and icon theme on Linux, with GTK CSS selectors, theme file locations, GTK Inspector and theme testing.",
+      "inLanguage": "en",
+      "publisher": {
+        "@type": "Person",
+        "name": "Suraj Mandal",
+        "url": "https://github.com/surajmandalcell"
+      }
+    },
+    {
+      "@type": "TechArticle",
+      "@id": "https://gtkthemingguide.surajmandal.in/#page",
+      "url": "https://gtkthemingguide.surajmandal.in/",
+      "headline": "Gtk Theming Guide: how to create your own GTK theme",
+      "mainEntityOfPage": "https://gtkthemingguide.surajmandal.in/",
+      "name": "Gtk Theming Guide: how to create your own GTK theme",
+      "description": "A beginner guide to making your own GTK 3 theme and icon theme on Linux, with GTK CSS selectors, theme file locations, GTK Inspector and theme testing.",
+      "inLanguage": "en",
+      "image": "https://gtkthemingguide.surajmandal.in/_media/home_img_header.png",
+      "author": {
+        "@type": "Person",
+        "name": "Suraj Mandal",
+        "url": "https://github.com/surajmandalcell"
+      },
+      "license": "https://www.gnu.org/licenses/gpl-3.0.html",
+      "isPartOf": {
+        "@id": "https://gtkthemingguide.surajmandal.in/#website"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Gtk Theming Guide",
+          "item": "https://gtkthemingguide.surajmandal.in/"
+        }
+      ]
+    }
+  ]
+}
+    </script>
+    <!-- /static:head -->
     <link rel="icon" href="_media/logo.png" type="image/png" />
     <link rel="favicon" type="image/png" href="_media/logo.png" />
     <link rel="stylesheet" href="custom.css">
@@ -23,31 +92,55 @@
             gtag('config', 'G-3N4WMPMVTM');
     </script>
     <!-- END -->
-    <link rel="stylesheet" href="//unpkg.com/docsify/lib/themes/vue.css">
+    <link rel="stylesheet" href="//unpkg.com/docsify@5.1.0/lib/themes/vue.css">
+    <noscript>
+        <style>
+            body { overflow-y: auto !important; }
+            @media (max-width: 768px) {
+                .sidebar { position: static !important; width: auto !important; }
+            }
+        </style>
+    </noscript>
 </head>
 
 <body>
-    <div id="app"></div>
-    <script>
-    window.$docsify = {
-        homepage: 'index.md',
-        name: 'Gtk Theming Guide',
-        disqus: 'cruelplatypus67',
-        themeColor: '#EE6C62',
-        ga: 'G-3N4WMPMVTM',
-        loadSidebar: true,
-        coverpage: false,
-        search: 'auto',
-        subMaxLevel: 2,
-        auto2top: true,
-    }
-    </script>
-    <script async src="//unpkg.com/docsify/lib/plugins/ga.min.js"></script>
-    <script async src="//unpkg.com/docsify/lib/plugins/disqus.min.js"></script>
-    <script async src="//unpkg.com/docsify/lib/plugins/search.min.js"></script>
+    <!-- static:content -->
+    <div id="app" data-page="" style="--theme-color:#EE6C62;display:contents;font:inherit;text-align:inherit">
+<main>
+<aside class="sidebar">
+<h1 class="app-name"><a class="app-name-link" href="./">Gtk Theming Guide</a></h1>
+<div class="sidebar-nav">
+<ul>
+<li><a href="getting_started.html">Getting Started</a></li>
+<li><a href="creating_gtk_themes.html">Creating Gtk Themes</a></li>
+<li><a href="faq_gtk_themes.html">FAQ Gtk Themes</a></li>
+<li><a href="creating_icon_theme.html">Creating Icon Theme</a></li>
+<li><a href="further_reading.html">Further Reading</a></li>
+<li><a href="CREDITS.html">Credits</a></li>
+</ul>
+</div>
+</aside>
+<section class="content">
+<article id="main" class="markdown-section">
+<h1 id="what-is-this-about"><a href="#what-is-this-about" class="anchor"><span>What is this about?</span></a></h1>
+<p><a href="https://ko-fi.com/I3I5EGFJ" target="_blank" rel="noopener"><img src="https://ko-fi.com/img/githubbutton_sm.svg" alt="ko-fi"></a></p>
+<h4 id="ever-wanted-to-learn-how-to-create-your-own-gtk-theme-you-came-to-the-right-place"><a href="#ever-wanted-to-learn-how-to-create-your-own-gtk-theme-you-came-to-the-right-place" class="anchor"><span>Ever wanted to learn how to create your own gtk theme? You came to the right place!</span></a></h4>
+<p>The GTK theme is the overall theme that handles stuff like the panel color, the backgrounds for windows and tabs, how an application will look when it is active vs. inactive, buttons, check-boxes, etc. In most of the desktop environments the theme can be changed or customized to a certain extent and we&#39;ll talk about one such instance where well customize gtk themes found in gnome desktop environment and apps using gimp toolkit.</p>
+<p><img src="_media/home_img_header.png" data-origin="_media/home_img_header.png" alt="make it look better" width="1024" height="512" fetchpriority="high"></p>
+<p>See the <a href="getting_started.html">getting started guide</a> for instructions how to get
+it up and running.</p>
+</article>
+</section>
+</main>
+</div>
+    <!-- /static:content -->
+    <script src="site.js"></script>
+    <script async src="//unpkg.com/docsify@5.1.0/lib/plugins/ga.min.js"></script>
+    <script async src="//unpkg.com/docsify@5.1.0/lib/plugins/disqus.min.js"></script>
+    <script async src="//unpkg.com/docsify@5.1.0/lib/plugins/search.min.js"></script>
     <script async src="//unpkg.com/docsify-edit-on-github@1.0.3/index.js"></script>
-    <script async src="//unpkg.com/docsify/lib/docsify.min.js"></script>
-    <script src="//unpkg.com/docsify-pagination/dist/docsify-pagination.min.js"></script>
+    <script async src="//unpkg.com/docsify@5.1.0/lib/docsify.min.js"></script>
+    <script src="//unpkg.com/docsify-pagination@2.10.1/dist/docsify-pagination.min.js"></script>
 </body>
 
 </html>
