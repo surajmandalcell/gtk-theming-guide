@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- static:head -->
+    <title>Getting Started with GTK theming: tools, basics and theme location</title>
+    <meta name="description" content="Enable GTK Inspector, learn what a GTK theme is and how it uses CSS, and find the folders where GTK 3 looks for gtk.css and installed themes.">
+    <link rel="canonical" href="https://gtkthemingguide.surajmandal.in/getting_started.html">
+    <link rel="alternate" type="text/markdown" href="https://gtkthemingguide.surajmandal.in/getting_started.md">
+    <meta property="og:site_name" content="Gtk Theming Guide">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="Getting Started with GTK theming: tools, basics and theme location">
+    <meta property="og:description" content="Enable GTK Inspector, learn what a GTK theme is and how it uses CSS, and find the folders where GTK 3 looks for gtk.css and installed themes.">
+    <meta property="og:url" content="https://gtkthemingguide.surajmandal.in/getting_started.html">
+    <meta property="og:image" content="https://gtkthemingguide.surajmandal.in/_media/home_img_header.png">
+    <meta property="og:image:width" content="1024">
+    <meta property="og:image:height" content="512">
+    <meta property="og:image:alt" content="Two Linux penguin logos, one on a light background and one on a dark background">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Getting Started with GTK theming: tools, basics and theme location">
+    <meta name="twitter:description" content="Enable GTK Inspector, learn what a GTK theme is and how it uses CSS, and find the folders where GTK 3 looks for gtk.css and installed themes.">
+    <meta name="twitter:image" content="https://gtkthemingguide.surajmandal.in/_media/home_img_header.png">
+    <meta name="twitter:image:alt" content="Two Linux penguin logos, one on a light background and one on a dark background">
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebSite",
+      "@id": "https://gtkthemingguide.surajmandal.in/#website",
+      "name": "Gtk Theming Guide",
+      "url": "https://gtkthemingguide.surajmandal.in/",
+      "description": "A beginner guide to making your own GTK 3 theme and icon theme on Linux, with GTK CSS selectors, theme file locations, GTK Inspector and theme testing.",
+      "inLanguage": "en",
+      "publisher": {
+        "@type": "Person",
+        "name": "Suraj Mandal",
+        "url": "https://github.com/surajmandalcell"
+      }
+    },
+    {
+      "@type": "TechArticle",
+      "@id": "https://gtkthemingguide.surajmandal.in/getting_started.html#page",
+      "url": "https://gtkthemingguide.surajmandal.in/getting_started.html",
+      "headline": "Getting Started with GTK theming: tools, basics and theme location",
+      "mainEntityOfPage": "https://gtkthemingguide.surajmandal.in/getting_started.html",
+      "name": "Getting Started with GTK theming: tools, basics and theme location",
+      "description": "Enable GTK Inspector, learn what a GTK theme is and how it uses CSS, and find the folders where GTK 3 looks for gtk.css and installed themes.",
+      "inLanguage": "en",
+      "image": "https://gtkthemingguide.surajmandal.in/_media/home_img_header.png",
+      "author": {
+        "@type": "Person",
+        "name": "Suraj Mandal",
+        "url": "https://github.com/surajmandalcell"
+      },
+      "license": "https://www.gnu.org/licenses/gpl-3.0.html",
+      "isPartOf": {
+        "@id": "https://gtkthemingguide.surajmandal.in/#website"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Gtk Theming Guide",
+          "item": "https://gtkthemingguide.surajmandal.in/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Getting Started",
+          "item": "https://gtkthemingguide.surajmandal.in/getting_started.html"
+        }
+      ]
+    }
+  ]
+}
+    </script>
+    <!-- /static:head -->
+    <link rel="icon" href="_media/logo.png" type="image/png" />
+    <link rel="favicon" type="image/png" href="_media/logo.png" />
+    <link rel="stylesheet" href="custom.css">
+    <!-- Umami Analytics  -->
+    <script defer src="https://umami.oci.mandalsuraj.com/script.js"
+        data-website-id="661aabc9-f830-458a-9b4a-fde6440f1d0e"></script>
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-3N4WMPMVTM"></script>
+    <script>
+            window.dataLayer = window.dataLayer || [];
+            function gtag() { dataLayer.push(arguments); }
+            gtag('js', new Date());
+
+            gtag('config', 'G-3N4WMPMVTM');
+    </script>
+    <!-- END -->
+    <link rel="stylesheet" href="//unpkg.com/docsify@5.1.0/lib/themes/vue.css">
+    <noscript><style>body { overflow-y: auto !important; }</style></noscript>
+</head>
+
+<body>
+    <!-- static:content -->
+    <div id="app" data-page="getting_started" style="--theme-color:#EE6C62;display:contents;font:inherit;text-align:inherit">
+<main>
+<aside class="sidebar">
+<h1 class="app-name"><a class="app-name-link" href="./">Gtk Theming Guide</a></h1>
+<div class="sidebar-nav">
+<ul>
+<li><a href="getting_started.html">Getting Started</a></li>
+<li><a href="creating_gtk_themes.html">Creating Gtk Themes</a></li>
+<li><a href="faq_gtk_themes.html">FAQ Gtk Themes</a></li>
+<li><a href="creating_icon_theme.html">Creating Icon Theme</a></li>
+<li><a href="further_reading.html">Further Reading</a></li>
+<li><a href="CREDITS.html">Credits</a></li>
+</ul>
+</div>
+</aside>
+<section class="content">
+<article id="main" class="markdown-section">
+<h2 id="tools-requiredhelpful"><a href="#tools-requiredhelpful" class="anchor"><span>Tools Required/Helpful</span></a></h2>
+<ol>
+<li><p><strong>GtkInspector</strong><br><img src="_media/gtk_inspector.png" data-origin="_media/gtk_inspector.png" alt="Gtk inspector" width="941" height="694" fetchpriority="high"><br>This is a must have tool if you want to make gtk themes or style gtk apps. GtkInspector is the built-in interactive debugging support in GTK+. It was added in GTK+ 3.14, based on a copy of the well-estabished gtkparasite. This tool is integerated natively into gnome desktop environment but disabled by default. To use this you need to follow these steps :</p>
+<pre data-lang="sh" class="language-sh"><code class="lang-sh language-sh">gsettings set org.gtk.Settings.Debug enable-inspector-keybinding true</code></pre>
+<p> launch it by pressing on the keyboard Control-Shift-I or Control-Shift-D.
+If you don&#39;t want to use the shortcuts, you can also run it temporarily directly when running your app with:</p>
+<pre data-lang="sh" class="language-sh"><code class="lang-sh language-sh">GTK_DEBUG=interactive your-app</code></pre>
+<p>If you get <code>No such schema &#39;org.gtk.Settings.Debug&#39;</code> then install the <code>libgtk-3-dev</code> dependency by using</p>
+<pre data-lang="sh" class="language-sh"><code class="lang-sh language-sh">sudo apt-get install libgtk-3-dev</code></pre>
+</li>
+<li><p><strong>Color picker</strong><br><img src="_media/color_picker.png" data-origin="_media/color_picker.png" alt="" width="500" height="478" loading="lazy"><br>You can use any color picker you want (gnome-color-picker, elementary color picker, etc.) as long as you have one its fine.</p>
+</li>
+<li><p><strong>Good text editor</strong> - You might want to consider using good text editor for syntax hilighting and auto-complete for faster css.</p>
+</li>
+</ol>
+<h2 id="basic-concepts"><a href="#basic-concepts" class="anchor"><span>Basic Concepts</span></a></h2>
+<p>The GIMP ToolKit (GTK) is a widget-toolkit used to create GUIs on a variety of systems (thus making GTK cross-platform). GTK (<a href="http://www.gtk.org/" target="_blank" rel="noopener">http://www.gtk.org/</a>) is commonly and incorrectly thought to stand for &quot;GNOME ToolKit&quot;, but is actually stands for &quot;GIMP ToolKit&quot; because it was first created to design an user interface for GIMP. GTK is an object-oriented toolkit written in C (GTK itself is not a language). GTK is entirely open-source under the LGPL license. GTK is a widely used toolkit for GUIs and many tools are available for GTK.</p>
+<p>Themes made for GTK will not work in Qt-based applications. A Qt-theme is needed to apply a theme to Qt applications.</p>
+<p>The themes use Cascading Style-Sheets (CSS) to generate the theme&#39;s appearance. This is the same CSS that web-developers use on web-pages. However, instead of HTML tags being referenced, GTK widgets are specified. It is important that theme developers learn CSS.</p>
+<h2 id="theme-location"><a href="#theme-location" class="anchor"><span>Theme Location</span></a></h2>
+<pre data-lang="sh" class="language-sh"><code class="lang-sh language-sh">$XDG_CONFIG_HOME/gtk-3.0/gtk.css (typically ~/.config/gtk-3.0/gtk.css)
+
+  
+~/.themes/NAME/gtk-3.0/gtk.css 
+
+
+$datadir/share/themes/NAME/gtk-3.0/gtk.css (typically
+ /usr/share/themes/name/gtk-3.0/gtk.css)</code></pre>
+<p><em><strong>NOTE</strong></em>: &quot;<strong>NAME</strong>&quot; is a placeholder for the name of the current theme.</p>
+<p>If there are two themes with the same name, then the one in the user&#39;s home folder (~/.themes) will be used. Developers can take advantage of GTK&#39;s theme-seeking algorithm by testing new themes in their local home&#39;s theme directory.</p>
+<h3 id="theme-engines"><a href="#theme-engines" class="anchor"><span>Theme Engines</span></a></h3>
+<p>A &quot;Theme engine&quot; is a piece of software that changes the look of the GUI&#39;s widgets. The engine reads and uses the theme&#39;s files to know how the various widgets should be drawn. Some engines come with themes of their own. Each engine has its advantages and disadvantages, and some engines add special properties and features.</p>
+<p>Many theme-engines can be obtained from the default repositories. Debian-based Linux distros can execute &quot;apt-get install gtk2-engines-murrine gtk2-engines-pixbuf gtk3-engines-unico&quot; to install three different engines. Many engines are available for both GTK2 and GTK3. Below is a small list of examples.</p>
+<ul>
+<li>gtk2-engines-aurora - Aurora GTK2 engine</li>
+<li>gtk2-engines-pixbuf - Pixbuf GTK2 engine</li>
+<li>gtk3-engines-oxygen - Engine port of the Oxygen widget style to GTK</li>
+<li>gtk3-engines-unico - Unico GTK3 engine</li>
+<li>gtk3-engines-xfce - GTK3 engine for Xfce</li>
+</ul>
+</article>
+</section>
+</main>
+</div>
+    <!-- /static:content -->
+    <script src="site.js"></script>
+    <script async src="//unpkg.com/docsify@5.1.0/lib/plugins/ga.min.js"></script>
+    <script async src="//unpkg.com/docsify@5.1.0/lib/plugins/disqus.min.js"></script>
+    <script async src="//unpkg.com/docsify@5.1.0/lib/plugins/search.min.js"></script>
+    <script async src="//unpkg.com/docsify-edit-on-github@1.0.3/index.js"></script>
+    <script async src="//unpkg.com/docsify@5.1.0/lib/docsify.min.js"></script>
+    <script src="//unpkg.com/docsify-pagination@2.10.1/dist/docsify-pagination.min.js"></script>
+</body>
+
+</html>

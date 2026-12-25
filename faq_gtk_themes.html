@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- static:head -->
+    <title>GTK theme FAQ: CSS selectors, class names and notebook tab borders</title>
+    <meta name="description" content="How to find the CSS selector and class names of a GTK widget with GTK Inspector, and how to add borders to GTK 3 notebook tabs.">
+    <link rel="canonical" href="https://gtkthemingguide.surajmandal.in/faq_gtk_themes.html">
+    <link rel="alternate" type="text/markdown" href="https://gtkthemingguide.surajmandal.in/faq_gtk_themes.md">
+    <meta property="og:site_name" content="Gtk Theming Guide">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="GTK theme FAQ: CSS selectors, class names and notebook tab borders">
+    <meta property="og:description" content="How to find the CSS selector and class names of a GTK widget with GTK Inspector, and how to add borders to GTK 3 notebook tabs.">
+    <meta property="og:url" content="https://gtkthemingguide.surajmandal.in/faq_gtk_themes.html">
+    <meta property="og:image" content="https://gtkthemingguide.surajmandal.in/_media/home_img_header.png">
+    <meta property="og:image:width" content="1024">
+    <meta property="og:image:height" content="512">
+    <meta property="og:image:alt" content="Two Linux penguin logos, one on a light background and one on a dark background">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="GTK theme FAQ: CSS selectors, class names and notebook tab borders">
+    <meta name="twitter:description" content="How to find the CSS selector and class names of a GTK widget with GTK Inspector, and how to add borders to GTK 3 notebook tabs.">
+    <meta name="twitter:image" content="https://gtkthemingguide.surajmandal.in/_media/home_img_header.png">
+    <meta name="twitter:image:alt" content="Two Linux penguin logos, one on a light background and one on a dark background">
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebSite",
+      "@id": "https://gtkthemingguide.surajmandal.in/#website",
+      "name": "Gtk Theming Guide",
+      "url": "https://gtkthemingguide.surajmandal.in/",
+      "description": "A beginner guide to making your own GTK 3 theme and icon theme on Linux, with GTK CSS selectors, theme file locations, GTK Inspector and theme testing.",
+      "inLanguage": "en",
+      "publisher": {
+        "@type": "Person",
+        "name": "Suraj Mandal",
+        "url": "https://github.com/surajmandalcell"
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://gtkthemingguide.surajmandal.in/faq_gtk_themes.html#page",
+      "url": "https://gtkthemingguide.surajmandal.in/faq_gtk_themes.html",
+      "name": "GTK theme FAQ: CSS selectors, class names and notebook tab borders",
+      "description": "How to find the CSS selector and class names of a GTK widget with GTK Inspector, and how to add borders to GTK 3 notebook tabs.",
+      "inLanguage": "en",
+      "image": "https://gtkthemingguide.surajmandal.in/_media/home_img_header.png",
+      "author": {
+        "@type": "Person",
+        "name": "Suraj Mandal",
+        "url": "https://github.com/surajmandalcell"
+      },
+      "contributor": {
+        "@type": "Person",
+        "name": "Hiren",
+        "url": "https://github.com/Hiren-Mehta"
+      },
+      "license": "https://www.gnu.org/licenses/gpl-3.0.html",
+      "isPartOf": {
+        "@id": "https://gtkthemingguide.surajmandal.in/#website"
+      },
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "How do I find the CSS selector for a GTK widget?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "GTK Inspector shows the widget and CSS-node trees; it does not provide a ready-to-copy selector. Build a selector from the CSS node names, style classes, and widget names shown there.\n1. Open Inspector in the application with Ctrl+Shift+I (or Ctrl+Shift+D). You can also start the application with GTK_DEBUG=interactive application-name.\n2. Use the Inspector's picker to click the exact part of the interface you want to change.\n3. In the Objects view, expand CSS Nodes and follow the tree to the node that draws that part. Check its name and any style classes. Also check its parents: the padding may belong to a surrounding button or container rather than the text label itself.\n4. Turn the node path into a GTK selector and try a narrow rule in the Inspector's CSS view. Once it matches, put it in your theme's gtk.css and restart the application to confirm it.\nFor example, if the CSS-node tree for a path bar actually shows pathbar > button > label, this selector targets the label directly inside a button in that path bar:\npathbar > button > label {\n  padding: 0;\n}\nThat path is only an example: applications and GTK versions can use different node names and classes. Use the names shown for your application. In GTK selectors, node names are written as elements (label), style classes get a leading dot (label.dim-label), and widget names get a # (label#breadcrumb). A space matches a descendant; > matches a direct child. Start with the shortest selector that targets only the intended part, rather than styling every label in the application.\nSee the GTK documentation for running GTK Inspector and GTK CSS nodes and selectors."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How do I find the class names of a GTK widget?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "1. Open GTK Inspector with Ctrl+Shift+I or Ctrl+Shift+D.\n2. Use the picker to select the widget.\n3. In the Objects view, open CSS Nodes.\n4. Expand the hierarchy and read the node name and style classes. A class is available only if the widget exposes it in this tree."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How do I add borders to GTK 3 notebook tabs?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "GtkNotebook exposes a notebook > header > tabs > tab CSS-node hierarchy. The header has a position class such as .top or .bottom, and the selected tab matches :checked. Confirm the actual tree in GTK Inspector, since the application and tab position can change the selector.\nFor tabs above the page, this GTK 3 rule adds a border to each tab and gives the selected tab a darker border:\nnotebook > header.top > tabs > tab {\n  border: 1px solid #777;\n}\nnotebook > header.top > tabs > tab:checked {\n  border-color: #333;\n}\nFor tabs below the page, change header.top to header.bottom. Use header.left or header.right for vertical tabs. The GtkNotebook:show-border setting controls the page frame; it is separate from borders on the tabs.\nTo make sure the rule works outside Inspector:\n1. Try it in Inspector's CSS tab. Inspector CSS edits are temporary and are lost when the application exits.\n2. Put the working rule in ~/.config/gtk-3.0/gtk.css (or $XDG_CONFIG_HOME/gtk-3.0/gtk.css).\n3. Fully quit and relaunch the application so GTK loads the user stylesheet.\n4. If it still differs, compare the application's GTK version and theme, and check Inspector's CSS tab for the loaded providers and any more-specific rule overriding yours.\nThis applies to GTK 3. GTK 4 uses a different user stylesheet location. See the GtkNotebook CSS nodes and GTK CSS overview."
+          }
+        }
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Gtk Theming Guide",
+          "item": "https://gtkthemingguide.surajmandal.in/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "FAQ Gtk Themes",
+          "item": "https://gtkthemingguide.surajmandal.in/faq_gtk_themes.html"
+        }
+      ]
+    }
+  ]
+}
+    </script>
+    <!-- /static:head -->
+    <link rel="icon" href="_media/logo.png" type="image/png" />
+    <link rel="favicon" type="image/png" href="_media/logo.png" />
+    <link rel="stylesheet" href="custom.css">
+    <!-- Umami Analytics  -->
+    <script defer src="https://umami.oci.mandalsuraj.com/script.js"
+        data-website-id="661aabc9-f830-458a-9b4a-fde6440f1d0e"></script>
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-3N4WMPMVTM"></script>
+    <script>
+            window.dataLayer = window.dataLayer || [];
+            function gtag() { dataLayer.push(arguments); }
+            gtag('js', new Date());
+
+            gtag('config', 'G-3N4WMPMVTM');
+    </script>
+    <!-- END -->
+    <link rel="stylesheet" href="//unpkg.com/docsify@5.1.0/lib/themes/vue.css">
+    <noscript><style>body { overflow-y: auto !important; }</style></noscript>
+</head>
+
+<body>
+    <!-- static:content -->
+    <div id="app" data-page="faq_gtk_themes" style="--theme-color:#EE6C62;display:contents;font:inherit;text-align:inherit">
+<main>
+<aside class="sidebar">
+<h1 class="app-name"><a class="app-name-link" href="./">Gtk Theming Guide</a></h1>
+<div class="sidebar-nav">
+<ul>
+<li><a href="getting_started.html">Getting Started</a></li>
+<li><a href="creating_gtk_themes.html">Creating Gtk Themes</a></li>
+<li><a href="faq_gtk_themes.html">FAQ Gtk Themes</a></li>
+<li><a href="creating_icon_theme.html">Creating Icon Theme</a></li>
+<li><a href="further_reading.html">Further Reading</a></li>
+<li><a href="CREDITS.html">Credits</a></li>
+</ul>
+</div>
+</aside>
+<section class="content">
+<article id="main" class="markdown-section">
+<h1 id="frequently-asked-questions"><a href="#frequently-asked-questions" class="anchor"><span>Frequently Asked Questions</span></a></h1>
+<h3 id="how-do-i-find-the-css-selector-for-a-gtk-widget"><a href="#how-do-i-find-the-css-selector-for-a-gtk-widget" class="anchor"><span>How do I find the CSS selector for a GTK widget?</span></a></h3>
+<p>GTK Inspector shows the widget and CSS-node trees; it does not provide a ready-to-copy selector. Build a selector from the CSS node names, style classes, and widget names shown there.</p>
+<ol>
+<li>Open Inspector in the application with <code>Ctrl</code>+<code>Shift</code>+<code>I</code> (or <code>Ctrl</code>+<code>Shift</code>+<code>D</code>). You can also start the application with <code>GTK_DEBUG=interactive application-name</code>.</li>
+<li>Use the Inspector&#39;s picker to click the exact part of the interface you want to change.</li>
+<li>In the Objects view, expand <strong>CSS Nodes</strong> and follow the tree to the node that draws that part. Check its name and any style classes. Also check its parents: the padding may belong to a surrounding button or container rather than the text label itself.</li>
+<li>Turn the node path into a GTK selector and try a narrow rule in the Inspector&#39;s CSS view. Once it matches, put it in your theme&#39;s <code>gtk.css</code> and restart the application to confirm it.</li>
+</ol>
+<p>For example, if the CSS-node tree for a path bar actually shows <code>pathbar &gt; button &gt; label</code>, this selector targets the label directly inside a button in that path bar:</p>
+<pre data-lang="css" class="language-css"><code class="lang-css language-css">pathbar &gt; button &gt; label {
+  padding: 0;
+}</code></pre>
+<p>That path is only an example: applications and GTK versions can use different node names and classes. Use the names shown for your application. In GTK selectors, node names are written as elements (<code>label</code>), style classes get a leading dot (<code>label.dim-label</code>), and widget names get a <code>#</code> (<code>label#breadcrumb</code>). A space matches a descendant; <code>&gt;</code> matches a direct child. Start with the shortest selector that targets only the intended part, rather than styling every <code>label</code> in the application.</p>
+<p>See the GTK documentation for <a href="https://docs.gtk.org/gtk3/running.html" target="_blank" rel="noopener">running GTK Inspector</a> and <a href="https://docs.gtk.org/gtk3/css-overview.html" target="_blank" rel="noopener">GTK CSS nodes and selectors</a>.</p>
+<h3 id="how-do-i-find-the-class-names-of-a-gtk-widget"><a href="#how-do-i-find-the-class-names-of-a-gtk-widget" class="anchor"><span>How do I find the class names of a GTK widget?</span></a></h3>
+<ol>
+<li>Open GTK Inspector with <code>Ctrl</code>+<code>Shift</code>+<code>I</code> or <code>Ctrl</code>+<code>Shift</code>+<code>D</code>.</li>
+<li>Use the picker to select the widget.</li>
+<li>In the Objects view, open <strong>CSS Nodes</strong>.</li>
+<li>Expand the hierarchy and read the node name and style classes. A class is available only if the widget exposes it in this tree.</li>
+</ol>
+<h3 id="how-do-i-add-borders-to-gtk-3-notebook-tabs"><a href="#how-do-i-add-borders-to-gtk-3-notebook-tabs" class="anchor"><span>How do I add borders to GTK 3 notebook tabs?</span></a></h3>
+<p><code>GtkNotebook</code> exposes a <code>notebook &gt; header &gt; tabs &gt; tab</code> CSS-node hierarchy. The header has a position class such as <code>.top</code> or <code>.bottom</code>, and the selected tab matches <code>:checked</code>. Confirm the actual tree in GTK Inspector, since the application and tab position can change the selector.</p>
+<p>For tabs above the page, this GTK 3 rule adds a border to each tab and gives the selected tab a darker border:</p>
+<pre data-lang="css" class="language-css"><code class="lang-css language-css">notebook &gt; header.top &gt; tabs &gt; tab {
+  border: 1px solid #777;
+}
+
+notebook &gt; header.top &gt; tabs &gt; tab:checked {
+  border-color: #333;
+}</code></pre>
+<p>For tabs below the page, change <code>header.top</code> to <code>header.bottom</code>. Use <code>header.left</code> or <code>header.right</code> for vertical tabs. The <code>GtkNotebook:show-border</code> setting controls the page frame; it is separate from borders on the tabs.</p>
+<p>To make sure the rule works outside Inspector:</p>
+<ol>
+<li>Try it in Inspector&#39;s <strong>CSS</strong> tab. Inspector CSS edits are temporary and are lost when the application exits.</li>
+<li>Put the working rule in <code>~/.config/gtk-3.0/gtk.css</code> (or <code>$XDG_CONFIG_HOME/gtk-3.0/gtk.css</code>).</li>
+<li>Fully quit and relaunch the application so GTK loads the user stylesheet.</li>
+<li>If it still differs, compare the application&#39;s GTK version and theme, and check Inspector&#39;s CSS tab for the loaded providers and any more-specific rule overriding yours.</li>
+</ol>
+<p>This applies to GTK 3. GTK 4 uses a different user stylesheet location. See the <a href="https://docs.gtk.org/gtk3/class.Notebook.html#css-nodes" target="_blank" rel="noopener">GtkNotebook CSS nodes</a> and <a href="https://docs.gtk.org/gtk3/css-overview.html" target="_blank" rel="noopener">GTK CSS overview</a>.</p>
+</article>
+</section>
+</main>
+</div>
+    <!-- /static:content -->
+    <script src="site.js"></script>
+    <script async src="//unpkg.com/docsify@5.1.0/lib/plugins/ga.min.js"></script>
+    <script async src="//unpkg.com/docsify@5.1.0/lib/plugins/disqus.min.js"></script>
+    <script async src="//unpkg.com/docsify@5.1.0/lib/plugins/search.min.js"></script>
+    <script async src="//unpkg.com/docsify-edit-on-github@1.0.3/index.js"></script>
+    <script async src="//unpkg.com/docsify@5.1.0/lib/docsify.min.js"></script>
+    <script src="//unpkg.com/docsify-pagination@2.10.1/dist/docsify-pagination.min.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,12 @@
+{
+  "name": "gtk-theming-guide-static-pages",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node build.mjs",
+    "check": "node build.mjs --check"
+  },
+  "devDependencies": {
+    "marked": "18.4.4"
+  }
+}
